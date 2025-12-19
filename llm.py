@@ -1,7 +1,7 @@
 from openai import OpenAI
 
 client = OpenAI(
-    api_key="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"
+    api_key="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"
 )
 
 def generate_questions(role, difficulty):

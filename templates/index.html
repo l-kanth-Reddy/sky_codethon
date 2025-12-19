@@ -1,28 +1,125 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Generate Interview Questions</title>
+    <meta charset="UTF-8">
+    <title>AI Interview Question Generator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 60px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2ecc71;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #27ae60;
+        }
+
+        .result {
+            margin-top: 30px;
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #3498db;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .nav {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #3498db;
+            font-weight: bold;
+        }
+    </style>
 </head>
 <body>
-    <h2>Generate Interview Questions</h2>
+
+<div class="container">
+    <h1>AI Interview Question Generator</h1>
+    <p class="subtitle">Generate role-based interview questions using AI</p>
 
     <form method="post">
-        Role:
-        <input type="text" name="role" required><br><br>
+        <label for="role">Role Name</label>
+        <input type="text" id="role" name="role" placeholder="e.g. Software Developer" required>
 
-        Difficulty:
-        <select name="difficulty">
-            <option>Easy</option>
-            <option>Medium</option>
-            <option>Hard</option>
-        </select><br><br>
+        <label for="difficulty">Difficulty Level</label>
+        <select id="difficulty" name="difficulty">
+            <option value="Junior">Easy</option>
+            <option value="Mid">Medium</option>
+            <option value="Senior">Hard</option>
+        </select>
 
-        <button type="submit">Generate</button>
+        <button type="submit">Generate Questions</button>
     </form>
 
     {% if questions %}
-        <h3>Generated Questions</h3>
-        <pre>{{ questions }}</pre>
+        <div class="result">
+            <h3>Generated Questions</h3>
+            <pre>{{ questions }}</pre>
+        </div>
     {% endif %}
+
+    <div class="nav">
+        <a href="/view">View Saved Question Set</a>
+    </div>
+</div>
+
 </body>
 </html>
