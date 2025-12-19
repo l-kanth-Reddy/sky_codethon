@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Interview Questions</title>
+</head>
+<body>
+    <h2>Generate Interview Questions</h2>
+
+    <form method="post">
+        Role:
+        <input type="text" name="role" required><br><br>
+
+        Difficulty:
+        <select name="difficulty">
+            <option>Junior</option>
+            <option>Mid</option>
+            <option>Senior</option>
+        </select><br><br>
+
+        <button type="submit">Generate</button>
+    </form>
+
+    {% if questions %}
+        <h3>Generated Questions</h3>
+        <pre>{{ questions }}</pre>
+    {% endif %}
+</body>
+</html>
